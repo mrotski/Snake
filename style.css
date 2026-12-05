@@ -346,6 +346,7 @@ button:disabled{
     display:flex;
     flex-direction:column;
     gap:12px;
+    margin-bottom:12px;
 }
 
 .fsOption{
@@ -374,6 +375,34 @@ button:disabled{
     display:flex;
     flex-direction:column;
     gap:10px;
+}
+
+#resolutionList{
+    margin-bottom:12px;
+}
+
+.experimentalToggle{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 14px;
+    border-radius:12px;
+    background:#141414;
+    border:2px solid #2a2a2a;
+    cursor:pointer;
+}
+
+.experimentalToggle > span{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.experimentalToggle input{
+    width:20px;
+    height:20px;
+    accent-color:white;
 }
 
 .settingsRow{

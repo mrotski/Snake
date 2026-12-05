@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, viewport-fit=cover">
-<title>Snake 1.65</title>
+<title>Snake 1.66</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
     <button id="quitBtn">Quit (alt+f4)</button>
 </div>
 
-<div id="versionText">Snake 1.65 -- © FurtherDown Studios 2026</div>
+<div id="versionText">Snake 1.66 -- © FurtherDown Studios 2026</div>
 
 <!-- SETTINGS MENU -->
 <div id="settingsOverlay">
@@ -31,9 +31,8 @@
 
         <div id="settingsTabs">
             <button class="settingsTab" data-tab="songs">Songs</button>
-            <button class="settingsTab" data-tab="fullscreen">Fullscreen</button>
+            <button class="settingsTab" data-tab="experimental">Experimental</button>
             <button class="settingsTab" data-tab="fonts">Fonts</button>
-            <button class="settingsTab" data-tab="resolution">Resolution (beta)</button>
             <button class="settingsTab" data-tab="guiscale">GUI scale</button>
             <button class="settingsTab" data-tab="releaseInfo">Info about this release</button>
         </div>
@@ -42,7 +41,7 @@
             <div id="songsList"></div>
         </div>
 
-        <div class="settingsPanel" data-panel="fullscreen" style="display:none">
+        <div class="settingsPanel" data-panel="experimental" style="display:none">
             <div id="fullscreenSettings">
                 <div class="fsOption" data-fs="windowed">
                     <div class="fsTitle">Prefer windowed (Developer's recommendation!)</div>
@@ -53,14 +52,19 @@
                     <div class="fsMeta">Tries to enter fullscreen on first click / Play.</div>
                 </div>
             </div>
+
+            <div id="resolutionList"></div>
+            <label class="experimentalToggle">
+                <span>
+                    <span class="settingsRowTitle">Unlock mobile controls on PC</span>
+                    <span class="settingsRowMeta">Show the on-screen controls while playing on a computer.</span>
+                </span>
+                <input id="mobileControlsOnPcToggle" type="checkbox">
+            </label>
         </div>
 
         <div class="settingsPanel" data-panel="fonts" style="display:none">
             <div id="fontsList"></div>
-        </div>
-
-        <div class="settingsPanel" data-panel="resolution" style="display:none">
-            <div id="resolutionList"></div>
         </div>
 
         <div class="settingsPanel" data-panel="guiscale" style="display:none">
@@ -72,7 +76,7 @@
 
         <div class="settingsPanel" data-panel="releaseInfo" style="display:none">
             <div id="releaseInfo">
-                <div class="releaseVersion">Snake 1.65</div>
+                <div class="releaseVersion">Snake 1.66</div>
                 <div class="releaseMeta"> </div>
             </div>
         </div>

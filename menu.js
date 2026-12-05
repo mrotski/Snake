@@ -13,6 +13,7 @@ const resolutionListEl = document.getElementById("resolutionList");
 const toastEl = document.getElementById("toast");
 const guiScaleValueEl = document.getElementById("guiScaleValue");
 const guiScaleSliderEl = document.getElementById("guiScaleSlider");
+const mobileControlsOnPcToggleEl = document.getElementById("mobileControlsOnPcToggle");
 
 const isMobileUi =
     window.matchMedia("(pointer: coarse)").matches ||
@@ -30,6 +31,7 @@ let fullscreenPreference = localStorage.getItem("snakeFullscreenPreference") || 
 let fontPreference = localStorage.getItem("snakeFontPreference") || "default"; // "default" | "font_1" | "font_2"
 let resolutionPreference = localStorage.getItem("snakeResolutionPreference") || "native"; // "native" | "WxH"
 let guiScalePreference = localStorage.getItem("snakeGuiScalePreference") || "small"; // "small" | "medium" | "large"
+let mobileControlsOnPc = localStorage.getItem("snakeMobileControlsOnPc") === "true";
 
 let toastTimer = null;
 
@@ -73,7 +75,7 @@ window.setMainMenuVisible = setMainMenuVisible;
 
 function updateMobileControlsVisibility(){
     if(!mobileControlsEl) return;
-    if(!isMobileUi){
+    if(!isMobileUi && !mobileControlsOnPc){
         mobileControlsEl.style.display = "none";
         return;
     }
@@ -295,14 +297,6 @@ function applyResolutionSelection(){
     }
 }
 
-function updateResolutionTabState(){
-    const tabBtn = settingsOverlay?.querySelector?.('.settingsTab[data-tab="resolution"]');
-    if(!tabBtn) return;
-
-    const ok = isFullscreenActive();
-    tabBtn.classList.toggle("disabled", !ok);
-}
-
 function renderFontsList(){
     if(!fontsListEl) return;
 
@@ -448,14 +442,15 @@ function setActiveSettingsTab(tab){
     if(tab === "songs"){
         renderSongsList();
     }
-    if(tab === "fullscreen"){
+    if(tab === "experimental"){
         renderFullscreenSettings();
+        renderResolutionList();
+        if(mobileControlsOnPcToggleEl){
+            mobileControlsOnPcToggleEl.checked = mobileControlsOnPc;
+        }
     }
     if(tab === "fonts"){
         renderFontsList();
-    }
-    if(tab === "resolution"){
-        renderResolutionList();
     }
     if(tab === "guiscale"){
         renderGuiScale();
@@ -519,7 +514,6 @@ document.getElementById("settingsBtn").onclick = () => {
     setMainMenuVisible(false);
     setOverlayOpen(settingsOverlay, true);
     setActiveSettingsTab("songs");
-    updateResolutionTabState();
     updateMobileControlsVisibility();
 };
 
@@ -532,9 +526,9 @@ document.getElementById("closeSettings").onclick = () => {
 settingsOverlay?.querySelectorAll?.(".settingsTab")?.forEach(btn => {
     btn.addEventListener("click", () => {
         const tab = btn.dataset.tab;
-        if(tab === "resolution" && !isFullscreenActive()){
-            showToast("Resolution is only available in fullscreen.");
-            return;
+        if(tab === "experimental"){
+            const confirmed = window.confirm("Everything here is experimental, it's not gonna work, but you can try. Why not?");
+            if(!confirmed) return;
         }
         setActiveSettingsTab(tab);
     });
@@ -555,6 +549,12 @@ fullscreenSettingsEl?.querySelectorAll?.(".fsOption")?.forEach(opt => {
             requestGameFullscreen();
         }
     });
+});
+
+mobileControlsOnPcToggleEl?.addEventListener("change", () => {
+    mobileControlsOnPc = mobileControlsOnPcToggleEl.checked;
+    localStorage.setItem("snakeMobileControlsOnPc", String(mobileControlsOnPc));
+    updateMobileControlsVisibility();
 });
 
 
@@ -608,14 +608,11 @@ applyGuiScaleSelection();
 setOverlayOpen(settingsOverlay, false);
 setOverlayOpen(customOverlayEl, false);
 updateMobileControlsVisibility();
-updateResolutionTabState();
 
 document.addEventListener("fullscreenchange", () => {
-    updateResolutionTabState();
     applyResolutionSelection();
 });
 
 document.addEventListener("webkitfullscreenchange", () => {
-    updateResolutionTabState();
     applyResolutionSelection();
 });
